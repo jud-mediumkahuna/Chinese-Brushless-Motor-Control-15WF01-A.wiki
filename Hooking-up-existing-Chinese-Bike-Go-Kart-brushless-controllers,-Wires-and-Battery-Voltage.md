@@ -8,6 +8,11 @@ While there is a lot of variation in various connectors/plug/jacks there's some 
 All the black wires are Ground and are connected directly to the big black wire inside the controller.
 All the solid red wires (no stripe) are Power/Battery Plus (24 to 48 Volts) and connect to the big red wire inside the controller.
 There is usually a separate connector with five wires for the motor position/hall sensors. These wires are Ground (black), +5 Volts/Sensor Power (often red with a white stripe), and three sensor signal wires which are the same colors as the big motor phase wires (usually blue, green and yellow). These are permanently connected to the motor if the motor has position/hall sensors. Many Chinese controllers won't work with motors that don't have position sensors (sensorless motors).
+There are two wires which are supposed to connect to the Key Switch (Power Switch). These will be red and NOT black (usually orange or pink). Connecting Red to Orange or Pink powers up the circuitry in the controller so these are connected to the key or power switch.  There are usually other connectors with the same color (orange or pink) and black. These are for accessories which get turned on by your key/power switch. Typically you connect orange and black to a DC to DC converter that makes 12 Volts from switched battery power (24 to 48 volts). Connectors with orange or pink and black are called Switched Power or Converter. Don't ever connect Switched Power (orange or pink) to black. Some times the switched power wire (orange or pink) is on a connector with throttle wires (see below) and maybe the brake wire (see below). This connector is called the Integrated Connector and is intended to connect to a combination throttle with integrated power and brake switches.
+There are usually connectors with red and black wires for things that get battery power that's always on (not switched). These are often called Display or Charge and are used for measuring/displaying the battery voltage (gas gauge) and charging the battery. Don't ever connect red to black.
+
+  
+
 
 
 
