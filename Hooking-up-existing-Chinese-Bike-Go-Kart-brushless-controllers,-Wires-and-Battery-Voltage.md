@@ -15,7 +15,19 @@ There are two wires which are supposed to connect to the Key Switch (Power Switc
 
 There are usually connectors with red and black wires for things that get battery power that's always on (not switched). These are often called Display, Charge or Security/Theft and are used for measuring/displaying the battery voltage (gas gauge), charging the battery or determining if the unit has been disconnected (stolen). Don't ever connect red to black.
 
-Three wires are for connecting the throttle: One is Black (Ground), one is usually Brown or Gray (+4.3 Volts) and the last is usually White (throttle signal). Originally, these wires were connected to a potentiometer (and a couple of fixed resistors) with the white (Throttle Signal) wire connected to the wiper of the potentiometer. This makes a signal that varies from about a Volt to 3.3 Volts as you turn the throttle. Now a days, throttles use a magnet (that moves when you turn the throttle) and a Hall Effect sensor chip (SS39ET) which emulates (makes the same signal as) the old potentiometers did. These wires are on their own three wire connector or on the Integrated connector, along with, the Key Switch, Brake and/or some other signals that go to buttons and switches that are part of the throttle unit.
+Three wires are for connecting the throttle: One is Black (Ground), one is usually Brown or Gray (+4.3 Volts) and the last is usually White (throttle signal). Originally, these wires were connected to a potentiometer (and a couple of fixed resistors) with the white (Throttle Signal) wire connected to the wiper of the potentiometer. This makes a signal that varies from about a Volt to 3.3 Volts as you turn the throttle. Now a days, throttles use a magnet (that moves when you turn the throttle) and a Hall Effect sensor chip (SS39ET) which emulates (makes the same signal as) the old potentiometers did. These wires are on their own three wire connector or on the Integrated connector, along with, the Key Switch, Brake and/or some other signals that go to buttons and switches that are part of the throttle unit. The throttle signal (White wire) connects to an analog input on the micro-controller in the control.
+
+Connecting the Key Switch/switched Power wire (usually orange or pink) to Battery Plus (red) supplies battery power to a DC to DC converter inside the controller that makes 12 to 15 Volts at a maximum of about 120 mill-amps (0.120 Amps) This 12 - 15 Volt power is used to drive the gates of the Power FETs (the Chinese call them "Tubes") and connect to a 5 Volt linear regulator (78L05) to make 5 Volts (100 mill-Amps max) to power the micro-controller, the motor position/Hall effect sensors and the throttle (throttle power goes through a diode to drop it down to 4.3 Volts). The 12 and 5 Volt power produced is just barely (or not quite) enough power for the controller's needs so don't try to use it for anything else. 
+ 
+All the remaining wires (that aren't black, red, brown, orange etc. described above) are digital inputs to the micro-controller that cause it to perform various functions. These functions (described below) are invoked by connecting these digital inputs to Ground (black) so, there are usually one or two of these digital input wires on a connector with a black wire. Typical functions are:
+
+Brake, usually green with a white or yellow stripe. Connecting this wire to Ground (black wire) causes the motor to stop regardless of throttle setting or Cruse setting.
+
+Cruse, usually light blue. Connecting this wire to a black wire and releasing the throttle causes the motor to run at the speed of the last throttle setting. Brake or further throttle movement disengages cruse.
+
+Forward/Reverse, usually two wires, usually yellow and blue. Connecting one wire to Ground causes forward motor direction and the other causes reverse. If the control has this function then connecting both or neither wire to Ground (black) causes the motor not to run at all.
+
+ 
 
 
   
