@@ -36,6 +36,33 @@ Speed Limit, usually grey wire. Connecting this digital input wire to Ground (bl
 Reset, usually green. Momentarily connecting this to Ground (black) resets the micro-controller.
  
 
+To get the motor running you need to set the battery voltage to the batteries you are using, connect the three thick motor wires, connect the five motor position (motor Hall) sensor wires, connect the three throttle wires, possibly (if it has that function) ground the forward or reverse wire and connect the Key Switch wire to Battery Plus. That should be enough to run the motor when you turn the throttle. Then you can try the various digital functions by grounding the digital inputs through a 1000 Ohm resistor (use a resistor just in case they're not digital inputs).
+
+If you don't have a reverse function and want to reverse the motor you can swap any two of the thick motor leg/phase wires. For a sensorless motor, that's enough. If the motor has Hall or other position sensors then you'll need to, also, swap the corresponding motor position/Hall sensor signal wires. When mixing various motor controllers and motors that have sensors, you'll need to figure out how the motor phase wires and motor position sensor wires correspond to begin with. Usually the color of the phase wires corresponds with sensor wires on both the motor and controller so you just need to figure out which wires are Power (usually 5 Volts) and Ground then, make sure the other wire colors correspond between the sensors and phases.
+
+Lithium Polymer batteries have a nominal voltage of about 3.7 Volts per cell when fully charged and about 3.2 Volts when discharged. If you run the batteries down below 3.2 volts you risk having the batteries catch fire and blow up (not good). So, even Chinese controllers will shut off when the battery pack voltage gets down to a certain point (around 3.2 Volts per cell). Typically the controller has a voltage divider connected to the power switch (orange wire, so its connected to the battery pack when the key/power switch is on) that divides the battery pack voltage by the number of cells in the pack (makes the voltage across each cell) and samples this with an analog input on the micro-processor. A 48 Volt pack (actually 48.1) has 13 cells. The voltage divider has a 24K Ohm resistor connected to battery power and a 2k Ohm resistor. The other side of the 2K connects to ground and the A/D measures the voltage across the 2K Ohm resistor which is 1 /13th of the battery pack voltage. 
+
+When you open up a typical 48 Volt controller you'll see jumpers that connect various resistors (7.5K, 5.6K, 3.6k, and 2.7k Ohm) in parallel with the 2K Ohm resistor in the voltage divider labeled 60V, 64V, 72V, and 80V which give you the option of using 60, 64, 72 or 80 Volt battery packs. But, if the FETs and capacitors in the control are typically rated for, only 60 Volts none of those is a usable option because you need plenty of voltage margin when driving highly inductive loads like motors. A 48 volt control should have parts that are rated for at least 80 Volts (the Chinese aren't worried about the longevity of their products and always use under-rated parts). To use a battery pack with 11 or 12 cells (40.7 or 44.4 Volts) you need to solder a resistor in parallel with the 24K Ohm resistor which gives you the right ratio across the 2K Ohm resistor in the voltage divider. 
+
+To calculate what that resistance should be we use two formulas: ratio of the input voltage to output voltage of a resistor divider is
+
+  Input divided by Output (Vin / Vout) = (R1 / R2) + 1 
+
+The resistance of two resistors in parallel is
+
+  Equivalent parallel resistance (RE) = (R1 X R2) / (R1 + R2)
+  or R2 = (R1 X RE) / (R1 - RE)
+
+So for our 48.1 volt control R1 = 24K Ohm and R2 = 2K Ohms so (24000 / 2000) + 1 = 13
+
+If we want to use a 40.7 volt pack (like a Ryobi lawn mower battery)
+
+  Vin / Vout = 11 = (R1 / 2000) + 1, 10 * 2000 = R1 = 20k, so we need to put a resistance in parallel with our 24k resistance to give us 20k:
+
+   RE = 20000, R1 = 24000, R2 = (24000 X 20000) / (24000 - 20000) = 120k
+
+So, to use my 40 volt (11 cell) Ryobi pack I soldered a 120k Ohm resistor across the 24K Ohm resistor on the board.
+ 
 
   
 
